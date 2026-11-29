@@ -30,14 +30,6 @@ def LoadSettings():
         print(f"Error: settings.json doesn't have proper dictionary/json format.")
         return None
 
-    '''Do more error checking
-    
-    missing = [key for key in REQUIRED_KEYS if key not in settings]
-    if missing:
-        print(f"Error: settings file is missing: {', '.join(missing)}")
-        return None
-    '''
-    
     return settings
 
 @dataclass
@@ -157,19 +149,44 @@ def main():
     movies = LoadMovieCSV(settings["movie_csv"])
     videogames = LoadVideoGameCSV(settings["videogame_csv"])
     
+    if movies is None:
+        print("No movies")
+        return
+    if videogames is None:
+        print("No games")
+        return
     
-    WriteJSON(movies, settings["movie_json"])
-    WriteJSON(videogames, settings["videogame_json"])
-    
-    VerifyData(movies, settings["movie_json"], Movie)
-    VerifyData(videogames, settings["videogame_json"], VideoGame)
+    running = True
+    print(running)
+    while running:
+        print()
+        print("---Options---")
+        print("Convert - 1")
+        print("Verify - 2")
+        print("Quit - 3")
+        option = input("Your choice: ")
+        print()
         
-    #Menu options for Save JSON Data, Verify, Quit
+        match option:
+            case '1':
+                WriteJSON(movies, settings["movie_json"])
+                WriteJSON(videogames, settings["videogame_json"])
+                print("Data converted to JSON")
+            case '2':
+                print("Verifying data...")
+                VerifyData(movies, settings["movie_json"], Movie)
+                VerifyData(videogames, settings["videogame_json"], VideoGame)
+            case '3':
+                print("Goodbye!")
+                running = False
+            case _:
+                print("Please select one of the three options!")
+        
+    
     
 
 if __name__ == "__main__":
     main()
-#with open("./Files/monsters.csv", "r") as file:
 
 
 '''
@@ -179,6 +196,7 @@ Settings File and Reading
     
 CSV File Reading
     Exceptions
+    Catch ValueError from dataclass qty and price
 
 JSON File Writing
     Exceptions
@@ -188,44 +206,5 @@ Verification
     exist in the JSON file, report it to the user. Test by loading all and then deleting an item from the JSON and them compare again.
     Then it will say what was missing
     
-6. Main Application Flow
-    · Load Settings and CSV Data
-    · The user should be prompted with what action they would like to do:
-        o Convert Data
-        o Verify
-        o Quits
-    · The only time the program and terminate instantly is if there is an error reading the CSV data
-    · Otherwise the program should continue to run with proper exception handling
 '''
 
-
-
-
-'''
-Create a Python program that does the following:
-    · Your application must use exceptions throughout the program to make sure that it runs without
-    crashing. It must use these when working with files, reading and writing at a minimum but should be
-    used throughout the application
-    
-    
-CSV file reading
-    · Catch ValueError from dataclass qty and price
-    
-JSON file writing
-    · Exceptions
-    
-Verification
-    · The program will load the each JSON file and compare the items from the CSV to the ones from the
-    JSON file.
-    · If there an item does not exist in the JSON file it must be reported to the user
-
-Main Application Flow:
-    · Load Settings and CSV Data
-    · The user should be prompted with what action they would like to do:
-        o Convert Data
-        o Verify
-        o Quits
-    · The only time the program and terminate instantly is if there is an error reading the CSV data
-    · Otherwise the program should continue to run with proper exception handling
-
-'''
