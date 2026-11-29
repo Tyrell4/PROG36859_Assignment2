@@ -68,7 +68,6 @@ class VideoGame:
         if self.price < 0:
             raise ValueError("Price can't be negative")
 
-
 def LoadMovieCSV(filepath):
     movies = []
     
@@ -92,8 +91,7 @@ def LoadMovieCSV(filepath):
         return None
     else:
         return movies  
- 
-    
+  
 def LoadVideoGameCSV(filepath):
     videogames = []
     
@@ -117,21 +115,6 @@ def LoadVideoGameCSV(filepath):
         return None
     else:
         return videogames
-    
-# def WriteMovieJSON(movies, filepath):
-#     #Try catch
-#     with open(filepath, "w") as file :
-#         for movie in movies:
-#             json_data = asdict(movie)
-#             json.dump(json_data, file, indent=4)
-
-# def WriteVideoGameJSON(videogames, filepath):
-#     #Try catch
-#     with open(filepath, "w") as file :
-#         for game in videogames:
-#             json_data = asdict(game)
-#             json.dump(json_data, file, indent=4)
-            
     
 def WriteJSON(csv_collection, filepath):
     try:
@@ -174,8 +157,6 @@ def LoadJSON(filepath, item_class):
     else:
         return json_list
             
-
-#Program will load each JSON file and compare the items from the csv to the ones from the JSON file. If an item doesn't exist in the JSON file, report it to the user
 def VerifyData(csv_collection, filepath, item_class):
     print(f"Verifying {filepath} data...")
     
@@ -193,8 +174,7 @@ def VerifyData(csv_collection, filepath, item_class):
     
     if missing is False:
         print("Data is the same")
-        
-    
+           
 
 def main():
     settings = LoadSettings()
@@ -238,7 +218,6 @@ def main():
             case _:
                 print("Please select one of the three options!")
         
-    
     
 
 if __name__ == "__main__":
