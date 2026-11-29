@@ -11,6 +11,7 @@ import json
 import csv
 from dataclasses import dataclass, asdict
 
+
 def LoadSettings():
     #Load the settings file and return it as a dictionary, or None if there's an error.
     try:
@@ -28,6 +29,12 @@ def LoadSettings():
     
     if not isinstance(settings, dict):
         print(f"Error: settings.json doesn't have proper dictionary/json format.")
+        return None
+    
+    keys = ["videogame_csv", "movie_csv", "videogame_json", "movie_json"]
+    missing = [key for key in keys if key not in settings]
+    if missing:
+        print(f"Error: settings.json is missing: {missing}")
         return None
 
     return settings
@@ -236,13 +243,4 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-'''
-Verification
-5. Program will load each JSON file and compare the items from the csv to the ones from the JSON file. If an item doesn't
-    exist in the JSON file, report it to the user. Test by loading all and then deleting an item from the JSON and them compare again.
-    Then it will say what was missing
-    
-'''
 
